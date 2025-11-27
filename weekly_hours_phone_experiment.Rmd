@@ -1,0 +1,73 @@
+---
+title: "weekly_hours_phone_experiment"
+output: html_document
+date: "2025-11-27"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Read the data
+```{r}
+NI <- factor(c(
+  rep("Off", 8),
+  rep("On",  8)
+), levels = c("Off", "On"))
+
+HM <- factor(c(
+  rep("Usual",   4),
+  rep("Minimal", 4),
+  rep("Usual",   4),
+  rep("Minimal", 4)
+), levels = c("Usual", "Minimal"))
+
+PT <- factor(c(
+  "Android", "Android", "iOS", "iOS",
+  "Android", "Android", "iOS", "iOS",
+  "Android", "Android", "iOS", "iOS",
+  "Android", "Android", "iOS", "iOS"
+), levels = c("Android", "iOS"))
+
+
+x_NI <- ifelse(NI == "On",      1, -1)
+x_HM <- ifelse(HM == "Minimal", 1, -1)
+x_PT <- ifelse(PT == "iOS",     1, -1)
+
+
+x_NIHM   <- x_NI * x_HM
+x_NIPT   <- x_NI * x_PT
+x_HMPT   <- x_HM * x_PT
+x_NIHMPT <- x_NI * x_HM * x_PT
+
+
+
+
+Y <- c(
+  44.2,
+  52.5,
+  50.6,
+  43.5,
+  44.2,
+  53.1,
+  37.8,
+  45.8,
+  64.6,
+  56.0,
+  59.8,
+  62.1,
+  57.5,
+  48.9,
+  48.7,
+  48.8
+)
+
+design <- data.frame(
+  NI, HM, PT,
+  x_NI, x_HM, x_PT,
+  x_NIHM, x_NIPT, x_HMPT, x_NIHMPT,
+  Y
+)
+
+design 
+```
